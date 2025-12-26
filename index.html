@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Methodology - Part 12</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f7fa; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #006064, #0097a7); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2ebf2; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80deea; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #006064; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e0f7fa; border-color: #006064; }
+        #submit-btn { width: 100%; padding: 15px; background: #006064; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #006064; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #e0f7fa; border-radius: 5px; font-size: 0.95rem; color: #006064; border: 1px dashed #0097a7; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #006064; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Pedagogy: Part 12</h1>
+        <p>Methods, Planning & Evaluation (బోధనా పద్ధతులు, ప్రణాళిక & మూల్యాంకనం)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #006064; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Mathematics Section Complete!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The word 'Mathematics' is derived from the Greek word 'Mathema', which means: | 'మ్యాథమెటిక్స్' అనే పదం 'మ్యాథమా' అనే గ్రీకు పదం నుండి వచ్చింది. దాని అర్థం:", options: ["Calculation | గణన", "Learning | అభ్యసనం/నేర్చుకోవడం", "Numbers | సంఖ్యలు", "Logic | తర్కం"], correct: 1, exp: "Mathema means knowledge or learning. | వివరణ: మ్యాథమా అంటే జ్ఞానం లేదా నేర్చుకోవడం అని అర్థం." },
+        { q: "2. Which method moves from 'Specific to General'? | 'ప్రత్యేకం నుండి సామాన్యం' వైపు సాగే బోధనా పద్ధతి ఏది?", options: ["Deductive | నిగమన పద్ధతి", "Inductive | ఆగమన పద్ధతి", "Lecture | ఉపన్యాస పద్ధతి", "Analytic | విశ్లేషణ పద్ధతి"], correct: 1, exp: "Inductive method starts with examples and leads to rules. | వివరణ: ఆగమన పద్ధతిలో ఉదాహరణల నుండి సూత్రాలను రాబడతారు." },
+        { q: "3. The primary goal of mathematics education according to NCF 2005 is: | NCF 2005 ప్రకారం గణిత విద్య యొక్క ప్రధాన లక్ష్యం ఏమిటి?", options: ["To teach arithmetic | అంకగణితం బోధించడం", "Mathematization of child's mind | పిల్లవాని మనస్సును గణితీకరించడం", "To score high marks | ఎక్కువ మార్కులు సాధించడం", "To teach formulas | సూత్రాలు నేర్పడం"], correct: 1, exp: "Focus is on developing child's ability to think mathematically. | వివరణ: పిల్లలలో గణిత ఆలోచనా విధానాన్ని పెంపొందించడం ముఖ్యం." },
+        { q: "4. Which is a three-dimensional (3D) teaching aid in maths? | గణిత బోధనలో త్రిమితీయ (3D) బోధనోపకరణం ఏది?", options: ["Blackboard | నల్లబల్ల", "Chart | చార్టు", "Model of a Cone | శంకువు నమూనా", "Flash cards"], correct: 2, exp: "Physical models have length, breadth, and height. | వివరణ: శంకువు నమూనా పొడవు, వెడల్పు, ఎత్తు కలిగిన 3D పరికరం." },
+        { q: "5. 'Mathematics is the mirror of civilization' was said by: | 'గణితం నాగరికతకు అద్దం వంటిది' అని అన్నది ఎవరు?", options: ["Bacon", "Hogben | హాగ్బెన్", "Locke", "Euclid"], correct: 1, exp: "Hogben emphasized the cultural value of mathematics. | వివరణ: ఇది హాగ్బెన్ యొక్క ప్రసిద్ధ నిర్వచనం." },
+        { q: "6. To solve a complex problem by breaking it into smaller parts is: | ఒక క్లిష్టమైన సమస్యను చిన్న చిన్న భాగాలుగా విడగొట్టి పరిష్కరించే పద్ధతి ఏది?", options: ["Synthesis | సంశ్లేషణ పద్ధతి", "Analysis | విశ్లేషణ పద్ధతి", "Project method", "Laboratory method"], correct: 1, exp: "Analysis means breaking down a problem to its basic components. | వివరణ: విశ్లేషణ అంటే విడగొట్టడం." },
+        { q: "7. The most effective aid to teach 'Place Value' is: | 'స్థాన విలువ'ను బోధించడానికి అత్యంత ప్రభావవంతమైన పరికరం ఏది?", options: ["Abacus | అబాకస్ (పూసల చట్రం)", "Geoboard", "Charts", "Textbook"], correct: 0, exp: "Abacus helps visualize place values practically. | వివరణ: అబాకస్ ద్వారా స్థాన విలువలను సులభంగా అర్థం చేసుకోవచ్చు." },
+        { q: "8. A unit plan is a collection of: | యూనిట్ ప్రణాళిక అనగా దేని సమూహం?", options: ["Annual plans", "Related lesson plans | సంబంధిత పాఠ్య ప్రణాళికలు", "Textbooks", "Questions"], correct: 1, exp: "A unit plan integrates several related lessons. | వివరణ: ఒకే వర్గానికి చెందిన పాఠ్య ప్రణాళికల సమూహమే యూనిట్ ప్రణాళిక." },
+        { q: "9. Remedial teaching is for: | ఉపచార బోధన (Remedial teaching) ఎవరి కోసం?", options: ["Gifted children", "Slow learners | వెనుకబడిన విద్యార్థులు", "All students", "Teachers"], correct: 1, exp: "It targets students who face learning difficulties. | వివరణ: అభ్యసనంలో వెనుకబడిన వారికి ప్రత్యేకంగా ఇచ్చే బోధన ఇది." },
+        { q: "10. In Bloom's Taxonomy, 'Synthesis' objective falls under: | బ్లూమ్స్ వర్గీకరణలో 'సంశ్లేషణ' ఏ రంగానికి చెందుతుంది?", options: ["Affective domain", "Psychomotor domain", "Cognitive domain | జ్ఞానాత్మక రంగం", "None"], correct: 2, exp: "It is a high-level thinking skill in the cognitive domain. | వివరణ: ఇది జ్ఞానాత్మక రంగానికి చెందిన ఉన్నత స్థాయి లక్ష్యం." },
+        { q: "11. Analytical method is a process of: | విశ్లేషణ పద్ధతి అనేది దేని ప్రక్రియ?", options: ["Unknown to Known | తెలియని దాని నుండి తెలిసిన దాని వైపు", "Known to Unknown", "Simple to Complex", "None"], correct: 0, exp: "Analysis starts with the conclusion (unknown) and moves to the data (known). | వివరణ: తెలియని అంశం నుండి తెలిసిన అంశం వైపుకు సాగే ప్రక్రియ." },
+        { q: "12. The father of Geometry is: | రేఖాగణిత పితామహుడు ఎవరు?", options: ["Pythagoras", "Euclid | యూక్లిడ్", "Archimedes", "Ramanujan"], correct: 1, exp: "Euclid wrote 'The Elements', the foundation of geometry. | వివరణ: యూక్లిడ్ రేఖాగణితానికి పునాది వేశారు." },
+        { q: "13. 'Mathematics is the gate and key of all sciences' - who said this? | 'గణితం అన్ని శాస్త్రాలకు ద్వారం మరియు తాళం చెవి వంటిది' అన్నది ఎవరు?", options: ["Roger Bacon | రోజర్ బేకన్", "Hamilton", "Comte", "Locke"], correct: 0, exp: "Bacon highlighted the essential nature of maths in sciences. | వివరణ: ఇది రోజర్ బేకన్ ఇచ్చిన ప్రసిద్ధ నిర్వచనం." },
+        { q: "14. A teacher uses a Geoboard primarily to teach: | ఉపాధ్యాయుడు జియోబోర్డ్ (Geoboard) ను ప్రధానంగా దేనికి వాడుతారు?", options: ["Number system", "Geometry shapes | రేఖాగణిత ఆకారాలు", "Algebra", "Statistics"], correct: 1, exp: "Geoboards are excellent for showing area, perimeter and shapes. | వివరణ: ఆకారాలు, వైశాల్యాలు చూపడానికి ఇది ఉత్తమమైన పరికరం." },
+        { q: "15. Diagnostic testing helps in identifying: | లోప నిర్ధారణ పరీక్ష (Diagnostic test) దేనిని గుర్తించడంలో సహాయపడుతుంది?", options: ["Final score", "Learning gaps | అభ్యసన లోపాలు", "Intelligent students", "Class rank"], correct: 1, exp: "It finds where and why a student is struggling. | వివరణ: విద్యార్థి ఎక్కడ ఇబ్బంది పడుతున్నాడో దీని ద్వారా తెలుస్తుంది." },
+        { q: "16. Project method was developed by: | ప్రాజెక్ట్ పద్ధతిని అభివృద్ధి చేసింది ఎవరు?", options: ["Dewey", "Kilpatrick | కిల్‌పాట్రిక్", "Armstrong", "Bloom"], correct: 1, exp: "Kilpatrick was a follower of John Dewey's pragmatism. | వివరణ: జాన్ డ్యూయీ శిష్యుడైన కిల్‌పాట్రిక్ దీనిని రూపొందించారు." },
+        { q: "17. 'Learning by doing' is the soul of which method? | 'చేస్తూ నేర్చుకోవడం' ఏ పద్ధతికి మూలాధారం?", options: ["Laboratory method | ప్రయోగశాల పద్ధతి", "Lecture method", "Textbook method", "Historical method"], correct: 0, exp: "It involves active participation and experiments. | వివరణ: ప్రయోగశాల పద్ధతిలో విద్యార్థి స్వయంగా ప్రయోగాలు చేస్తాడు." },
+        { q: "18. Continuous and Comprehensive Evaluation (CCE) was introduced by: | నిరంతర సమగ్ర మూల్యాంకనాన్ని ప్రవేశపెట్టింది ఎవరు?", options: ["UGC", "NCERT", "CBSE", "NCTE"], correct: 2, exp: "CBSE implemented it to reduce student stress. | వివరణ: విద్యార్థులపై ఒత్తిడి తగ్గించడానికి CBSE దీనిని మొదలుపెట్టింది." },
+        { q: "19. Which is not a characteristic of mathematics? | క్రింది వాటిలో గణితం యొక్క లక్షణం కానిది ఏది?", options: ["Precision | ఖచ్చితత్వం", "Abstractness | అమూర్తత", "Subjectivity | ఆత్మాశ్రయత", "Logic | తర్కం"], correct: 2, exp: "Maths is objective (one correct answer), not subjective. | వివరణ: గణితం ఖచ్చితమైనది (Objective), అభిప్రాయాలపై ఆధారపడదు." },
+        { q: "20. Evaluation = Measurement + ____. | మూల్యాంకనం = మాపనం + ____.", options: ["Value judgment | విలువ కట్టడం", "Testing", "Marks", "Grades"], correct: 0, exp: "Evaluation includes quantitative marks and qualitative judgment. | వివరణ: మార్కులతో పాటు విద్యార్థి ప్రగతిని అంచనా వేయడమే మూల్యాంకనం." },
+        { q: "21. Deductive method moves from: | నిగమన పద్ధతి (Deductive) ఎలా సాగుతుంది?", options: ["General to Specific | సామాన్యం నుండి ప్రత్యేకం", "Specific to General", "Concrete to Abstract", "None"], correct: 0, exp: "It starts with a rule and moves to examples. | వివరణ: సూత్రం నుండి ఉదాహరణల వైపుకు సాగే ప్రక్రియ." },
+        { q: "22. The most appropriate aid to teach 'Volume of 3D shapes': | 3D ఆకారాల ఘనపరిమాణాన్ని బోధించడానికి అత్యంత అనువైన పరికరం:", options: ["Charts", "Blackboard", "Hollow models | ఖాళీగా ఉన్న నమూనాలు", "Books"], correct: 2, exp: "Hollow models can be filled with sand/water to show capacity. | వివరణ: లోపల ఖాళీగా ఉన్న నమూనాలలో నీరు నింపి ఘనపరిమాణాన్ని చూపవచ్చు." },
+        { q: "23. In which stage of Piaget, child develops logical thinking? | పియాజె ప్రకారం ఏ దశలో శిశువు తార్కిక ఆలోచనను పెంపొందించుకుంటాడు?", options: ["Sensory motor", "Pre-operational", "Concrete operational | మూర్త ప్రచాలక దశ", "Formal operational"], correct: 2, exp: "Logic develops regarding physical objects in this stage. | వివరణ: మూర్త ప్రచాలక దశ (7-11 ఏళ్లు) లో తర్కం మొదలవుతుంది." },
+        { q: "24. Sum of angles in a triangle is 180. Teaching this via examples is: | త్రిభుజ కోణాల మొత్తం 180 అని ఉదాహరణల ద్వారా బోధించడం ఏ పద్ధతి?", options: ["Inductive | ఆగమన పద్ధతి", "Deductive", "Analytic", "Synthesis"], correct: 0, exp: "Moving from examples to a conclusion is Inductive. | వివరణ: ఉదాహరణల ద్వారా నియమాన్ని రాబట్టడం ఆగమన పద్ధతి." },
+        { q: "25. Who is the author of 'Ganita Sara Sangraha'? | 'గణిత సార సంగ్రహం' రచయిత ఎవరు?", options: ["Aryabhatta", "Bhaskara", "Mahaviracharya | మహావీరాచార్య", "Brahmagupta"], correct: 2, exp: "Mahaviracharya wrote this famous Jain mathematical text. | వివరణ: ఇది మహావీరాచార్య యొక్క ప్రసిద్ధ గ్రంథం." },
+        { q: "26. Mathematical puzzles help in: | గణిత పజిల్స్ దేనికి సహాయపడతాయి?", options: ["Testing memory", "Engagement & Interest | ఆసక్తిని పెంపొందించడం", "Solving exams", "None"], correct: 1, exp: "They promote logical thinking and make maths fun. | వివరణ: ఇవి గణితంపై ఆసక్తిని మరియు తార్కిక ఆలోచనను పెంచుతాయి." },
+        { q: "27. In CCE, 'Formative Assessment' carries weightage of: | CCE లో నిర్మాణాత్మక మూల్యాంకనం (FA) భారత్వం ఎంత?", options: ["20%", "40%", "50%", "80%"], correct: 0, exp: "Usually 20% or 4 FA exams. | వివరణ: సాధారణంగా దీని భారత్వం 20% ఉంటుంది." },
+        { q: "28. 'Synthesis method' moves from: | సంశ్లేషణ పద్ధతి (Synthesis) ఎలా సాగుతుంది?", options: ["Known to Unknown | తెలిసిన దాని నుండి తెలియని దాని వైపు", "Unknown to Known", "Complex to Simple", "None"], correct: 0, exp: "It starts with given data and moves to the proof. | వివరణ: తెలిసిన అంశాల నుండి ఫలితం వైపుకు సాగే ప్రక్రియ." },
+        { q: "29. To teach 'Probability', which activity is best? | 'సంభావ్యత'ను బోధించడానికి ఏ కృత్యం ఉత్తమమైనది?", options: ["Writing notes", "Tossing coins/dice | నాణేలు/పాచికలు ఎగురవేయడం", "Reading formulas", "Memorizing"], correct: 1, exp: "Hands-on activity helps understand chance. | వివరణ: ప్రత్యక్షంగా ప్రయోగాలు చేయడం వల్ల సంభావ్యత బాగా అర్థమవుతుంది." },
+        { q: "30. A good mathematics teacher should focus on: | ఒక మంచి గణిత ఉపాధ్యాయుడు దేనిపై దృష్టి పెట్టాలి?", options: ["Covering syllabus", "Logical reasoning | తార్కిక వివేచన", "Strict discipline", "Class rank"], correct: 1, exp: "Developing logical skills is more important than rote learning. | వివరణ: విద్యార్థులలో తార్కిక ఆలోచనా శక్తిని పెంపొందించడం ప్రధానం." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation / వివరణ:</strong><br>${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `Maths Pedagogy Complete! Your Final Score: ${score}/30. Excellent Preparation!`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
